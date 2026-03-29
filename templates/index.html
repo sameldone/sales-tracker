@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <h1>Sales Tracker</h1>
+
+    <form method="POST">
+        <input type="text" name="item" placeholder="Item name" required>
+        <input type="number" name="amount" placeholder="Amount" required>
+        <button type="submit">Add Sale</button>
+    </form>
+
+    <h2>Sales List</h2>
+    <ul>
+        {% for sale in sales %}
+            <li>{{ sale.item }} - KES {{ sale.amount }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Total: KES {{ total }}</h3>
+
+</body>
+</html>
